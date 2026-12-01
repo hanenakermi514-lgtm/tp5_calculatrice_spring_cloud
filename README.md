@@ -171,7 +171,9 @@ Avec `optional:`, le serveur injoignable n'est pas bloquant au début, mais l'er
 |---|---|---|---|
 | 1 | `GET /operations/config` | 200 |
 | 2 | `POST /operations` somme 8+2 | 201 | 
-| 3 | `POST /operations` produit 5000×2 | 
+| 3 | `POST /operations` produit 4×5 | 
+<img width="1263" height="695" alt="Capture d&#39;écran 2026-11-21 235415" src="https://github.com/user-attachments/assets/e73400da-625f-4070-a303-42fd8baed1e7" />
+
 | 4 | `POST /operations` division 7/0 | 
 | 5 | `GET /operations` | 200 | 
 
