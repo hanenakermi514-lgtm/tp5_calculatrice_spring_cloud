@@ -112,8 +112,9 @@ Le serveur s'inscrit dans Eureka sous le nom `CONFIG-SERVICE` (statut **UP**, `c
 
 <img width="1913" height="981" alt="Capture d&#39;écran 2026-11-21 213137" src="https://github.com/user-attachments/assets/8a02778b-e65b-4385-9bab-4976e7e17fa5" />
 
+---
 
-`GET http://localhost:9999/calcul-service/default` : deux sources (`calcul-service.properties` puis `application.properties`), `calcul.max-operande = 1000`, et `version` = identifiant du commit servi :
+GET http://localhost:9999/calcul-service/default` : deux sources (`calcul-service.properties` puis `application.properties`), `calcul.max-operande = 1000`, et `version` = identifiant du commit servi :
 <img width="1917" height="686" alt="Capture d&#39;écran 2026-11-21 213156" src="https://github.com/user-attachments/assets/d5da6665-16dd-4716-97e7-c5744b108c1d" />
 
 
@@ -166,13 +167,13 @@ Avec `optional:`, le serveur injoignable n'est pas bloquant au début, mais l'er
 <img width="1817" height="965" alt="Capture d&#39;écran 2026-11-24 143742" src="https://github.com/user-attachments/assets/82bcd525-4ddd-4cf4-ae05-e03c0c6f80ab" />
 
 
-| N° | Requête | Statut attendu | Capture |
+| N° | Requête | Statut attendu | 
 |---|---|---|---|
-| 1 | `GET /operations/config` | 200 | ![GET /operations/config](images/23-historique-config.png) |
-| 2 | `POST /operations` somme 8+2 | 201 | ![POST somme](images/24-historique-post-somme.png) |
-| 3 | `POST /operations` produit 5000×2 | 400 (limite 1000) | ![POST produit 400](images/25-historique-post-limite-400.png) |
-| 4 | `POST /operations` division 7/0 | 400 | ![POST division 0](images/26-historique-division-zero.png) |
-| 5 | `GET /operations` | 200 | ![GET /operations](images/27-historique-get-operations.png) |
+| 1 | `GET /operations/config` | 200 |
+| 2 | `POST /operations` somme 8+2 | 201 | 
+| 3 | `POST /operations` produit 5000×2 | 
+| 4 | `POST /operations` division 7/0 | 
+| 5 | `GET /operations` | 200 | 
 
 ### D.6 : Vérification à travers la passerelle
 
@@ -262,12 +263,12 @@ Lancement :
 - Instance 8083 : `--server.port=8083 --spring.profiles.active=prod`
 - historique-service : `--spring.profiles.active=dev`
 
-| Test | Résultat attendu | Capture |
+| Test | Résultat attendu |
 |---|---|---|
-| F.1 : `GET /calcul/config` (dev) | `profil: dev`, `maxOperande: 100` | ![config dev](images/31-calcul-config-dev.png) |
-| F.1 : somme 150+1 | 400, limite 100 | ![limite 100](images/32-calcul-somme-limite-100.png) |
-| F.2 : `GET :8888/calcul-service/calcul/config` (2 réponses) | alternance dev (100) / prod (1 000 000) | ![gateway dev](images/33-gateway-config-dev.png) ![gateway prod](images/34-gateway-config-prod.png) |
-| F.3 : historique en dev | `maxOperations: 3`, 409 à la 4ᵉ opération | ![historique dev](images/35-historique-dev-config.png) ![409 historique plein](images/36-historique-dev-409.png) |
+| F.1 : `GET /calcul/config` (dev) | `profil: dev`, `maxOperande: 100` |
+| F.1 : somme 150+1 | 400, limite 100 |
+| F.2 : `GET :8888/calcul-service/calcul/config` (2 réponses) | alternance dev (100) / prod (1 000 000) |
+| F.3 : historique en dev | `maxOperations: 3`, 409 à la 4ᵉ opération |
 
 **Question F.1.** Pour l'instance prod, `calculatrice.equipe` et les réglages `eureka.instance.*` viennent de `application.properties` du dépôt (fichier commun servi à tous), le serveur fusionnant tous les fichiers applicables. Il ne fallait **pas** les recopier dans `calcul-service-prod.properties` : cela dupliquerait les valeurs et irait contre l'objectif de centralisation.
 
