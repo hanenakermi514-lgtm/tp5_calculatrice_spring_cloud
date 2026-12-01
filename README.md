@@ -168,11 +168,10 @@ Avec `optional:`, le serveur injoignable n'est pas bloquant au début, mais l'er
 
 
 | N° | Requête | Statut attendu | 
-|---|---|---|---|
+|---|---|---|
 | 1 | `GET /operations/config` | 200 |
 | 2 | `POST /operations` somme 8+2 | 201 | 
 | 3 | `POST /operations` produit 4×5 |
-
 | 4 | `POST /operations` division 7/0 | 
 | 5 | `GET /operations` | 200 | 
 
