@@ -171,8 +171,8 @@ Avec `optional:`, le serveur injoignable n'est pas bloquant au début, mais l'er
 |---|---|---|
 | 1 | `GET /operations/config` | 200 |
 | 2 | `POST /operations` somme 8+2 | 201 | 
-| 3 | `POST /operations` produit 4×5 |
-| 4 | `POST /operations` division 7/0 | 
+| 3 |  `POST /operations produit 5000×2|400 (limite 1000)|
+| 4 | `POST /operations` division 7/0 | 400|
 | 5 | `GET /operations` | 200 | 
 
 ### D.6 : Vérification à travers la passerelle
