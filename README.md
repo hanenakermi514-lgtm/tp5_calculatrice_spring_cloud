@@ -118,16 +118,16 @@ GET http://localhost:9999/calcul-service/default` : deux sources (`calcul-servic
 <img width="1917" height="686" alt="Capture d&#39;écran 2026-11-21 213156" src="https://github.com/user-attachments/assets/d5da6665-16dd-4716-97e7-c5744b108c1d" />
 
 
-| N° | URL (préfixe `http://localhost:9999`) | Résultat |
+| N° | URL (préfixe `http://localhost:9999`) | 
 |---|---|---|
-| 1 | `/calcul-service/default` | OK, voir capture ci-dessus |
-| 2 | `/calcul-service/dev` | ![calcul-service/dev](images/16-config-calcul-dev.png) |
-| 3 | `/calcul-service/prod` | ![calcul-service/prod](images/17-config-calcul-prod.png) |
-| 4 | `/historique-service/dev` | ![historique-service/dev](images/18-config-historique-dev.png) |
-| 5 | `/application/default` | ![application/default](images/19-config-application-default.png) |
-| 6 | `/inconnu-service/default` | ![inconnu-service/default](images/20-config-inconnu-service.png) |
-| 7 | `/calcul-service-dev.properties` | ![format properties](images/21-config-calcul-dev-properties.png) |
-| 8 | `/calcul-service/default/master` | ![label master](images/22-config-calcul-default-master.png) |
+| 1 | `/calcul-service/default` | 
+| 2 | `/calcul-service/dev` | 
+| 3 | `/calcul-service/prod` | 
+| 4 | `/historique-service/dev` | 
+| 5 | `/application/default` | 
+| 6 | `/inconnu-service/default` |
+| 7 | `/calcul-service-dev.properties` | 
+| 8 | `/calcul-service/default/master` | 
 
 **Question C.1.** Le client retient **100** (source `calcul-service-dev.properties`). Le client parcourt `propertySources` dans l'ordre et prend la première définition : c'est la règle n°2 du tableau A.2 (fichier *service + profil*) qui l'emporte sur la n°3 (fichier *service*).
 
